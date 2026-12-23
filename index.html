@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cloude Ai Подписка с Гарантией по договору</title>
+<meta name="description" content="CloudAi подписка с гарантией по договору. Работает в Десктопной и на телефоне, оформление в Telegram.">
+<meta name="theme-color" content="#0b0d10">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0b0d10;
+    --surface: #12151a;
+    --line: #242932;
+    --line-strong: #3a424f;
+    --text: #f2f4f7;
+    --muted: #a0a9b6;
+    --accent: #a5d8f3;
+    --accent-ink: #08212e;
+    --glow: rgba(165, 216, 243, .11);
+    --radius: 18px;
+    --gutter: clamp(16px, 5vw, 24px);
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 96px; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 400 16px/1.6 var(--font);
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+  h1, h2, h3, p, ul { margin: 0; padding: 0; }
+  h1, h2, h3 { font-weight: 600; text-wrap: balance; }
+  ul { list-style: none; }
+  a { color: inherit; text-decoration: none; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+  .container { width: 100%; max-width: 1168px; margin: 0 auto; padding: 0 max(var(--gutter), env(safe-area-inset-right)) 0 max(var(--gutter), env(safe-area-inset-left)); }
+
+  /* Кнопки */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 0 22px;
+    border: 1px solid var(--line-strong);
+    border-radius: 12px;
+    background: transparent;
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background-color .2s, border-color .2s, color .2s;
+  }
+  .btn:focus-visible { border-radius: 12px; }
+  .btn--primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .btn--small { min-height: 44px; padding: 0 16px; font-size: 14px; }
+  .btn svg { width: 18px; height: 18px; flex: none; }
+  @media (hover: hover) {
+    .btn:hover { border-color: var(--accent); background: rgba(165, 216, 243, .08); }
+    .btn--primary:hover { background: #c6e7f8; border-color: #c6e7f8; }
+  }
+
+  /* Шапка */
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    border-bottom: 1px solid var(--line);
+    background: rgba(11, 13, 16, .85);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+  }
+  .header__inner { display: flex; align-items: center; gap: 32px; min-height: 72px; }
+  .logo { display: inline-flex; align-items: center; min-height: 44px; gap: 10px; font-size: 19px; font-weight: 700; letter-spacing: -.02em; }
+  .logo svg { width: 26px; height: 26px; color: var(--accent); }
+  .nav { display: flex; gap: 8px; margin-left: auto; }
+  .nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; color: var(--muted); font-size: 15px; transition: color .2s; }
+  @media (hover: hover) { .nav a:hover { color: var(--text); } }
+
+  /* Главный экран */
+  .hero__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 48px;
+    padding-top: 104px;
+    padding-bottom: 112px;
+  }
+  .hero h1 { font-size: clamp(34px, 5vw, 60px); line-height: 1.08; letter-spacing: -.035em; }
+  .hero p { max-width: 50ch; margin: 24px 0 36px; color: var(--muted); font-size: clamp(17px, 1.6vw, 19px); }
+  .hero__art { width: 100%; max-width: 420px; margin: 0 auto; }
+  .hero__art svg { display: block; width: 100%; height: auto; }
+  .layer { animation: float 7s ease-in-out infinite; }
+  .layer--2 { animation-delay: -.7s; }
+  .layer--3 { animation-delay: -1.4s; }
+  @keyframes float { 50% { transform: translateY(-9px); } }
+
+  /* Секции */
+  .section { padding: 96px 0; border-top: 1px solid var(--line); }
+  .section__title { font-size: clamp(30px, 3.6vw, 42px); line-height: 1.15; letter-spacing: -.03em; }
+  .group__title { margin: 48px 0 24px; font-size: 20px; letter-spacing: -.01em; }
+  .group--team .group__title { margin-top: 72px; text-align: center; }
+
+  /* Карточки */
+  .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .cards--team { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 740px; margin: 0 auto; }
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 30px 28px 28px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    transition: border-color .25s, box-shadow .25s;
+  }
+  .card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(340px circle at var(--x, 50%) var(--y, 0%), var(--glow), transparent 70%);
+    opacity: 0;
+    transition: opacity .3s;
+    pointer-events: none;
+  }
+  .card > * { position: relative; }
+  @media (hover: hover) {
+    .card:hover { border-color: var(--line-strong); box-shadow: 0 18px 50px -24px rgba(165, 216, 243, .3); }
+    .card:hover::before { opacity: 1; }
+  }
+  .card--popular, .card--popular:hover { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 24px 60px -30px rgba(165, 216, 243, .45); }
+  .card .badge {
+    position: absolute;
+    top: 0;
+    left: 28px;
+    transform: translateY(-50%);
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .card h4 { margin: 0; color: var(--muted); font-size: 16px; font-weight: 500; }
+  .price { margin: 10px 0 24px; font-size: clamp(36px, 3.6vw, 44px); font-weight: 600; line-height: 1.1; letter-spacing: -.035em; white-space: nowrap; }
+  .terms { display: grid; gap: 14px; margin-bottom: 30px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.5; }
+  .terms li { position: relative; padding-left: 20px; }
+  .terms li::before { content: ""; position: absolute; left: 2px; top: .6em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .card .btn { width: 100%; margin-top: auto; }
+
+  /* FAQ */
+  .faq { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 48px; }
+  .faq details { border-bottom: 1px solid var(--line); }
+  .faq details:first-child { border-top: 1px solid var(--line); }
+  .faq summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 24px 0;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.4;
+    cursor: pointer;
+    list-style: none;
+    transition: color .2s;
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  @media (hover: hover) { .faq summary:hover { color: var(--accent); } }
+  .faq summary svg { width: 20px; height: 20px; flex: none; color: var(--muted); transition: transform .25s; }
+  .faq details[open] summary svg { transform: rotate(45deg); }
+  .faq details p { max-width: 64ch; padding: 0 44px 26px 0; color: var(--muted); }
+
+  /* Подвал */
+  .footer { padding: 48px 0 calc(48px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
+  .footer__inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+
+  /* Планшеты и телефоны в альбомной ориентации */
+  @media (max-width: 920px) {
+    .hero__inner { gap: 32px; padding-top: 72px; padding-bottom: 72px; }
+    .section { padding: 72px 0; }
+    .faq { grid-template-columns: 1fr; gap: 32px; }
+    .cards:not(.cards--team) { grid-template-columns: 1fr; }
+    .cards:not(.cards--team) .card {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+      grid-template-rows: auto auto 1fr;
+      column-gap: 32px;
+    }
+    .cards:not(.cards--team) .card > :not(.terms):not(.badge) { grid-column: 1; }
+    .cards:not(.cards--team) .terms {
+      grid-column: 2;
+      grid-row: 1 / -1;
+      align-content: center;
+      margin: 0;
+      padding: 0 0 0 32px;
+      border-top: 0;
+      border-left: 1px solid var(--line);
+    }
+    .cards:not(.cards--team) .btn { align-self: end; }
+  }
+
+  /* Телефоны */
+  @media (max-width: 640px) {
+    html { scroll-padding-top: 76px; }
+    .header__inner { gap: 8px; min-height: 60px; }
+    .logo { gap: 8px; font-size: 18px; }
+    .nav { gap: 0; }
+    .nav a { padding: 0 10px; }
+    .header .btn { width: 44px; padding: 0; }
+    .header .btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .hero__inner { grid-template-columns: 1fr; gap: 40px; padding-top: 48px; padding-bottom: 56px; }
+    .hero h1 { font-size: clamp(30px, 9.4vw, 44px); }
+    .hero p { margin: 18px 0 28px; }
+    .hero .btn, .footer .btn { width: 100%; }
+    .hero__art { max-width: 240px; }
+    .section { padding: 56px 0; }
+    .group__title { margin: 28px 0 22px; }
+    .group--team .group__title { margin-top: 48px; text-align: left; }
+    .cards--team { grid-template-columns: 1fr; }
+    .cards:not(.cards--team) .card { display: flex; }
+    .cards:not(.cards--team) .terms { margin-bottom: 26px; padding: 22px 0 0; border-left: 0; border-top: 1px solid var(--line); }
+    .cards:not(.cards--team) .btn { align-self: auto; }
+    .card { padding: 28px 22px 22px; }
+    .card .badge { left: 22px; }
+    .faq { gap: 24px; }
+    .faq summary { padding: 20px 0; font-size: 17px; }
+    .faq details p { padding: 0 0 22px; }
+    .footer { padding-top: 32px; }
+  }
+
+  @media (max-width: 350px) {
+    .nav a { padding: 0 7px; font-size: 14px; }
+    .logo { font-size: 16px; }
+    .card { padding-left: 18px; padding-right: 18px; }
+  }
+
+  /* Низкий экран: телефон на боку */
+  @media (max-height: 500px) and (orientation: landscape) {
+    html { scroll-padding-top: 68px; }
+    .header__inner { min-height: 54px; }
+    .hero__inner { padding-top: 36px; padding-bottom: 44px; }
+    .hero__art { max-width: 250px; }
+  }
+
+  /* Сенсорные экраны: отклик на касание вместо наведения */
+  @media (hover: none) {
+    .btn:active { border-color: var(--accent); background: rgba(165, 216, 243, .14); }
+    .btn--primary:active { background: #c6e7f8; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Иконки -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-logo" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+    <path d="M13 2.5 22.5 8v10L13 23.5 3.5 18V8L13 2.5Z"/><path d="M3.5 8 13 13.5 22.5 8M13 13.5v10"/>
+  </symbol>
+  <symbol id="i-tg" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.1l-4.8-1.5c-1-.3-1.1-1 .2-1.5L20.5 2.8c.9-.3 1.6.2 1.4 1.5Z"/>
+  </symbol>
+  <symbol id="i-plus" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+    <path d="M10 4v12M4 10h12"/>
+  </symbol>
+</svg>
+
+<header class="header">
+  <div class="container header__inner">
+    <a class="logo" href="#top"><svg aria-hidden="true"><use href="#i-logo"/></svg>Cloude Ai</a>
+    <nav class="nav" aria-label="Основное меню">
+      <a href="#pricing">Тарифы</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn--small" data-tg target="_blank" rel="noopener noreferrer" href="https://t.me/GG_suppor/"><svg aria-hidden="true"><use href="#i-tg"/></svg><span>Написать в Telegram</span></a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="container hero__inner">
+      <div>
+        <h1>Claude Ai с гарантией</h1>
+        <p>Подключение по договору с гарантией от блокировок <br>Работает в Десктопной версии и на телефоне</p>
+        <a class="btn btn--primary" href="#pricing">Выбрать тариф</a>
+      </div>
+      <div class="hero__art" aria-hidden="true">
+        <svg viewBox="0 0 420 420" fill="none" stroke-linejoin="round">
+          <defs>
+            <linearGradient id="g" x1="60" y1="60" x2="360" y2="240" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#a5d8f3" stop-opacity=".38"/><stop offset="1" stop-color="#a5d8f3" stop-opacity=".05"/>
+            </linearGradient>
+          </defs>
+          <g class="layer layer--3" stroke="#3a424f" stroke-width="1.5">
+            <path fill="#0f1216" d="M210 214 372 300v16l-162 86L48 316v-16l162-86Z"/>
+            <path d="M48 300l162 86 162-86M210 386v16"/>
+          </g>
+          <g class="layer layer--2" stroke="#5b6b7b" stroke-width="1.5">
+            <path fill="#12161b" d="M210 122 372 208v16l-162 86L48 224v-16l162-86Z"/>
+            <path d="M48 208l162 86 162-86M210 294v16"/>
+          </g>
+          <g class="layer" stroke="#a5d8f3" stroke-width="1.5">
+            <path fill="#141b21" d="M210 30 372 116v16l-162 86L48 132v-16L210 30Z"/>
+            <path fill="url(#g)" d="M210 30 372 116l-162 86L48 116 210 30Z"/>
+            <path d="M210 202v16"/>
+            <path stroke-opacity=".6" d="M210 60 316 116l-106 56-106-56 106-56ZM157 88l106 56"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="pricing">
+    <div class="container">
+      <h2 class="section__title">Тарифы</h2>
+
+      <div class="group">
+        <h3 class="group__title">Индивидуальные тарифы</h3>
+        <div class="cards">
+          <article class="card">
+            <h4>Тариф Pro</h4>
+            <div class="price">7&nbsp;500&nbsp;₽</div>
+            <ul class="terms">
+              <li>Подключение + 1 (одна) активация услуги + подписка первый месяц – 7&nbsp;500&nbsp;₽</li>
+              <li>Со второго месяца – 5&nbsp;500&nbsp;₽&nbsp;/&nbsp;мес</li>
+              <li>Повторная активация услуги – 2&nbsp;000&nbsp;₽</li>
+            </ul>
+            <a class="btn" data-tg data-plan="Тариф Pro" data-price="7 500 ₽" target="_blank" rel="noopener noreferrer" href="https://t.me/GG_suppor/">Оформить</a>
+          </article>
+
+          <article class="card card--popular">
+            <span class="badge">Популярный</span>
+            <h4>Тариф Max</h4>
+            <div class="price">18&nbsp;000&nbsp;₽</div>
+            <ul class="terms">
+              <li>Подключение + 1 (одна) активация услуги + подписка первый месяц – 18&nbsp;000&nbsp;₽</li>
+              <li>Со второго месяца – 16&nbsp;000&nbsp;₽&nbsp;/&nbsp;мес</li>
+              <li>Повторная активация услуги – 1&nbsp;500&nbsp;₽</li>
+            </ul>
+            <a class="btn btn--primary" data-tg data-plan="Тариф Max" data-price="18 000 ₽" target="_blank" rel="noopener noreferrer" href="https://t.me/GG_suppor/">Оформить</a>
+          </article>
+
+          <article class="card">
+            <h4>Тариф Ultra</h4>
+            <div class="price">35&nbsp;000&nbsp;₽</div>
+            <ul class="terms">
+              <li>Подключение + 1 (одна) активация услуги + подписка первый месяц – 35&nbsp;000&nbsp;₽</li>
+              <li>Со второго месяца – 32&nbsp;000&nbsp;₽&nbsp;/&nbsp;мес</li>
+              <li>Повторная активация услуги – 1&nbsp;500&nbsp;₽</li>
+            </ul>
+            <a class="btn" data-tg data-plan="Тариф Ultra" data-price="35 000 ₽" target="_blank" rel="noopener noreferrer" href="https://t.me/GG_suppor/">Оформить</a>
+          </article>
+        </div>
+      </div>
+
+      <div class="group group--team">
+        <h3 class="group__title">Командные тарифы</h3>
+        <div class="cards cards--team">
+          <article class="card">
+            <h4>Тариф Team</h4>
+            <div class="price">30&nbsp;000&nbsp;₽</div>
+            <ul class="terms">
+              <li>Подключение и первый месяц – 30&nbsp;000&nbsp;₽</li>
+              <li>Со второго месяца – 25&nbsp;000&nbsp;₽ на 5&nbsp;человек&nbsp;/&nbsp;мес</li>
+            </ul>
+            <a class="btn" data-tg data-plan="Тариф Team" data-price="30 000 ₽" target="_blank" rel="noopener noreferrer" href="https://t.me/GG_suppor/">Оформить</a>
+          </article>
+
+          <article class="card">
+            <h4>Тариф Team Premium</h4>
+            <div class="price">95&nbsp;000&nbsp;₽</div>
+            <ul class="terms">
+              <li>С первого месяца – 95&nbsp;000&nbsp;₽ на 5&nbsp;человек&nbsp;/&nbsp;мес</li>
+            </ul>
+            <a class="btn" data-tg data-plan="Тариф Team Premium" data-price="95 000 ₽" target="_blank" rel="noopener noreferrer" href="https://t.me/GG_suppor/">Оформить</a>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="container faq">
+      <h2 class="section__title">FAQ</h2>
+      <div>
+        <details name="faq" open>
+          <summary>Как происходит подключение?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <p>Выберите тариф и нажмите «Оформить». Откроется Telegram с готовым сообщением, где уже указаны тариф и его стартовая цена. Отправьте его, и мы согласуем с вами оплату и подключение прямо в чате.</p>
+        </details>
+        <details name="faq">
+          <summary>Как продлевать подписку со второго месяца?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <p>Напишите нам в Telegram до конца оплаченного месяца, чтобы оплатить следующий. Со второго месяца действует цена продления, указанная в карточке вашего тарифа. Например, для тарифа Базовый это 5&nbsp;500&nbsp;₽ в месяц.</p>
+        </details>
+        <details name="faq">
+          <summary>Как работает командный тариф на 5 человек?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <p>Цена указана сразу за всю команду из 5 человек, а не за каждого участника. В тарифе Команда Старт первый месяц вместе с подключением стоит 30&nbsp;000&nbsp;₽, а со второго – 25&nbsp;000&nbsp;₽ в месяц. В тарифе Команда Бизнес цена одинакова с первого месяца: 95&nbsp;000&nbsp;₽.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <a class="logo" href="#top"><svg aria-hidden="true"><use href="#i-logo"/></svg>Cloude Ai</a>
+    <a class="btn" data-tg target="_blank" rel="noopener noreferrer" href="https://t.me/GG_suppor/"><svg aria-hidden="true"><use href="#i-tg"/></svg><span>Написать в Telegram</span></a>
+  </div>
+</footer>
+
+<script>
+  const TG_USERNAME = 'ТВОЙ_НИК_В_ТГ'; // Без знака @
+
+  // Подставляем ник и текст сообщения во все кнопки Telegram
+  document.querySelectorAll('[data-tg]').forEach((link) => {
+    const { plan, price } = link.dataset;
+    const message = plan
+      ? `Здравствуйте! Хочу оформить «${plan}». Стартовая цена: ${price}`
+      : 'Здравствуйте! Хочу узнать подробнее о Cloude Ai';
+
+    link.href = `https://t.me/GG_suppor/${TG_USERNAME}?text=${encodeURIComponent(message)}`;
+    if (plan) link.setAttribute('aria-label', `Оформить: ${plan}`);
+  });
+
+  // Подсветка карточки следует за курсором
+  document.querySelectorAll('.card').forEach((card) => {
+    card.addEventListener('pointermove', (event) => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--x', `${event.clientX - rect.left}px`);
+      card.style.setProperty('--y', `${event.clientY - rect.top}px`);
+    });
+  });
+</script>
+</body>
+</html>
